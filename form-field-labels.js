@@ -5,7 +5,6 @@ document.querySelector("body").insertAdjacentHTML("afterbegin","<style id='wai-s
 
 // Go through input elements and check for labels
 for(let input of document.querySelectorAll('input, textarea, select')) {
-		console.log(new Date(), "", input, JSON.stringify({}, null, 0)); /* tdr */
   if(!input.getAttribute('type').match(/hidden|button|submit|reset/)) {
     let label = document.querySelector('label[for="' + input.getAttribute('id') + '"]');
 

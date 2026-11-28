@@ -18,3 +18,22 @@ One situation where this is unavoidable is where you have
 1. Copy Javascript to [Bookmarkleter](https://chriszarate.github.io/bookmarkleter/#1)
 2. Copy encoded Bookmarklet from the above and paste into a text file
 3. Search for \%22 and replace with %27 - the minifier converts "\'" to "\"" which causes problems when the code is copied into the 
+
+# New build process 2026-11-28
+
+This is an attempt to automate the process above.
+
+Run this one time post-git-clone: 
+
+```sh
+npm install
+```
+
+Run this every time you want to build the bookmarklets:
+
+```sh
+npm run build
+```
+
+That will create some files in `build-output/`.  My goal is that they're identical to the files that would have been created by the older manual process higher up in this file. 
+
