@@ -37,11 +37,15 @@ table {
 	content: 'expected ';
 }
 
+.expected-left-arrow::before {
+	content: '← expected ';
+}
+
 .expected-right-arrow::after {
 	content: ' → ';
 }
 
-.expected-no-arrow, .expected-right-arrow {
+.expected-no-arrow, .expected-right-arrow, .expected-left-arrow {
 	background-color: rgb(255,255,0);
 }
 
@@ -129,13 +133,20 @@ table {
 <br>
 
 <h3>aria-labelledby</h3>
+
 <table>
 	<tbody>
 		<tr>
-			<th id="namelabel-c8d6adce" scope="col">Name</th>
+			<th id="namelabel-c8d6adce" scope="col">
+				<span class="expected-left-arrow">"label for..."</span>
+				Name
+			</th>
 		</tr>
 		<tr>
-			<td><input type="text" name="name1" aria-labelledby="namelabel-c8d6adce"></span></td>
+			<td>
+				<span class="expected-right-arrow">"labeled"</span>
+				<input type="text" name="name1" aria-labelledby="namelabel-c8d6adce">
+			</td>
 		</tr>
 	</tbody>
 </table>
