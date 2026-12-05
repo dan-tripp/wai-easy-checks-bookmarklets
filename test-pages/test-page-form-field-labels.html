@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width">
+	<title>x</title>
+
+	<style>
+	
+img:not([class]):not([style]) {
+	width: 30px;
+}
+
+p { 
+	line-height: 1.5;
+}
+
+/* thanks https://www.tpgi.com/the-anatomy-of-visually-hidden/#where-we-came-in */
+:is(.visually-hidden, .sr-only):not(:focus):not(:active) {
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+
+table td, table th {
+	border: 1px solid black;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+.expected-no-arrow::before, .expected-right-arrow::before {
+	content: 'expected ';
+}
+
+.expected-right-arrow::after {
+	content: ' → ';
+}
+
+.expected-no-arrow, .expected-right-arrow {
+	background-color: rgb(255,255,0);
+}
+
+	</style>
+
+	<script>
+{
+	window.addEventListener("load", function(event) {
+	});
+}
+	</script>
+
+</head>
+
+
+<body>
+<main>
+
+<h2>From Easy Checks</h2>
+
+<p>From this page: <a href="https://www.w3.org/WAI/test-evaluate/easy-checks/form-field-labels/">Form Field Labels - Easy Checks</a></p>
+
+<span class="expected-no-arrow">in bottom right: "Find out more"</span>
+
+<form>
+  <span class="expected-right-arrow">"Label for field with ID='name'"</span>
+  <label for="name">Name:</label>
+  <span class="expected-right-arrow">"Labeled"</span>
+  <input id="name" type="text"><br>
+  <span>Role:</span>
+  <span class="expected-right-arrow">"missing label"</span>
+  <input type="text"><br>
+  <fieldset>
+    <legend>Which flowers do you like:</legend>
+	<span class="expected-right-arrow">"missing label" w/ ID</span>
+    <input id="rose" type="checkbox" name="flower" value="rose"> <label>Roses</label><br>
+	<span class="expected-right-arrow">"labeled"</span>
+    <input id="poppy" type="checkbox" name="flower" value="poppy">
+	<span class="expected-right-arrow">"label for..."</span>
+	<label for="poppy">Poppy</label><br>
+    <span class="expected-right-arrow">"labeled"</span>
+	<label>
+		<input type="checkbox" name="flower" value="hellebore"> Hellebore
+	</label><br>
+  </fieldset>
+</form>
+
+
+</main>
+
+</body>
+
+</html>
