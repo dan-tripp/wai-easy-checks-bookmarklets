@@ -16,7 +16,7 @@ p {
 }
 
 /* thanks https://www.tpgi.com/the-anatomy-of-visually-hidden/#where-we-came-in */
-:is(.visually-hidden, .sr-only):not(:focus):not(:active) {
+:is(.visually-hidden, .visuallyhidden, .sr-only):not(:focus):not(:active) {
     clip-path: inset(50%);
     height: 1px;
     overflow: hidden;
@@ -69,7 +69,7 @@ table {
 <form>
   <span class="expected-right-arrow">"Label for field with ID='name'"</span>
   <label for="name">Name:</label>
-  <span class="expected-right-arrow">"Labeled"</span>
+  <span class="expected-right-arrow">"Labelled"</span>
   <input id="name" type="text"><br>
   <span>Role:</span>
   <span class="expected-right-arrow">"missing label"</span>
@@ -78,16 +78,29 @@ table {
     <legend>Which flowers do you like:</legend>
 	<span class="expected-right-arrow">"missing label" w/ ID</span>
     <input id="rose" type="checkbox" name="flower" value="rose"> <label>Roses</label><br>
-	<span class="expected-right-arrow">"labeled"</span>
+	<span class="expected-right-arrow">"labelled"</span>
     <input id="poppy" type="checkbox" name="flower" value="poppy">
 	<span class="expected-right-arrow">"label for..."</span>
 	<label for="poppy">Poppy</label><br>
-    <span class="expected-right-arrow">"labeled"</span>
+    <span class="expected-right-arrow">"labelled"</span>
 	<label>
 		<input type="checkbox" name="flower" value="hellebore"> Hellebore
 	</label><br>
   </fieldset>
 </form>
+
+<h2>From WAI home page</h2>
+
+<p><p>From this page: <a href="https://www.w3.org/WAI/">WAI</a></p></p>
+
+<h3>visually hidden.  doesn't show up very well.</h3>
+
+<span class="expected-right-arrow">"label for..."</span>
+<label for="header-search">
+	<span class="visuallyhidden">Search:</span>
+	<span class="expected-right-arrow">"labelled"</span>
+	<input id="header-search" type="search" name="q" placeholder="Search" aria-label="Search">
+</label>
 
 
 </main>
