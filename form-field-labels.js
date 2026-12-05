@@ -10,9 +10,9 @@ for(let input of document.querySelectorAll('input, textarea, select')) {
 
     // Check to see if there is an implicit label wrapping the input
     if(!label) {
-      // Check for aria-labeledby
-      if(input.getAttribute('aria-labeledby')) {
-        let ids = input.getAttribute('aria-labeledby').split(/ +/);
+      // Check for aria-labelledby
+      if(input.getAttribute('aria-labelledby')) {
+        let ids = input.getAttribute('aria-labelledby').split(/ +/);
         if(ids.length>=0) {
           if(!input.getAttribute('id')) {
             input.setAttribute('id',ids[0] + '-field');
