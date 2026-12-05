@@ -5,7 +5,7 @@ document.querySelector("body").insertAdjacentHTML("afterbegin","<style id='wai-s
 
 // Go through input elements and check for labels
 for(let input of document.querySelectorAll('input, textarea, select')) {
-  if(!input.getAttribute('type').match(/hidden|button|submit|reset/)) {
+  if(!input.getAttribute('type')?.match(/hidden|button|submit|reset/)) {
     let label = document.querySelector('label[for="' + input.getAttribute('id') + '"]');
 
     // Check to see if there is an implicit label wrapping the input
